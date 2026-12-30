@@ -51,10 +51,12 @@ export function inlineStyles (html: string, chrome: PageChrome = { header: '', f
       margin: 0;
       line-height: 1.5;
       font-size: 11pt;
-      /* quan trọng: cho phép wrap trong print */
-      white-space: normal;
+      /* quan trọng: cho phép wrap trong print, giữ nhiều dấu cách / tab như trong editor */
+      white-space: pre-wrap;
       min-height: 1em;
     }
+    h1, h2, h3, h4, h5, h6 { white-space: pre-wrap; }
+    body { tab-size: 1.27cm; }
 
     /* --- WRAP/BREAK an toàn khi in --- */
     /* 1) Cho phép bẻ dòng khi text quá dài (kể cả từ dài/URL) */
@@ -86,6 +88,10 @@ export function inlineStyles (html: string, chrome: PageChrome = { header: '', f
     h4 { font-size: 12pt; color: #666; margin-top: 14pt; }
     h5 { font-size: 11pt; color: #666; margin-top: 12pt; }
     h6 { font-size: 11pt; color: #666; font-style: italic; margin-top: 12pt; }
+
+    /* Same as in index.css: line spacing and size are those of the text */
+    :is(p, h1, h2, h3, h4, h5, h6):has(span[style*='line-height']) { line-height: 1; }
+    :is(h1, h2, h3, h4, h5, h6)[data-margin-top] { font-size: 11pt; }
 
     ul, ol { padding-left: 36pt; margin: 6pt 0; color: #000; }
     ul { list-style-type: disc; }

@@ -4,6 +4,7 @@ import type { Editor } from '@tiptap/react'
 import type { WebrtcProvider } from 'y-webrtc'
 import { CloudCheck, FileText, Search } from 'lucide-react'
 import { ExportButton } from '@/components/tiptap/TextToolbar/components/button/ExportButton'
+import { ImportButton } from '@/components/tiptap/TextToolbar/components/button/ImportButton'
 import { mmToPx } from '@/utils/convertUnit'
 import type { PageSettings } from '../types'
 import type { RoomStatus } from '../hooks/useRoomStatus'
@@ -18,6 +19,7 @@ interface AppHeaderProps {
   provider: WebrtcProvider | null
   room: RoomStatus
   pageSettings: PageSettings
+  onSettingsChange: (settings: PageSettings) => void
 }
 
 // "Saved just now / n min ago": every edit is written to IndexedDB right away
@@ -41,8 +43,10 @@ function useSavedLabel (editor: Editor): string {
   return minutes < 1 ? t('header.savedNow') : t('header.savedMinutes', { n: minutes })
 }
 
-/** Top bar: product name, author and save state on the left; find, share and export on the right. */
-export const AppHeader = memo(function AppHeader ({ editor, ydoc, provider, room, pageSettings }: AppHeaderProps) {
+/** Top bar: product name, author and save state on the left; find, share, import and export on the right. */
+export const AppHeader = memo(function AppHeader ({
+  editor, ydoc, provider, room, pageSettings, onSettingsChange
+}: AppHeaderProps) {
   const savedLabel = useSavedLabel(editor)
 
   return (
@@ -72,6 +76,7 @@ export const AppHeader = memo(function AppHeader ({ editor, ydoc, provider, room
           <Search size={18} strokeWidth={1.75} aria-hidden='true' />
         </button>
         <ShareButton ydoc={ydoc} provider={provider} room={room} />
+        <ImportButton editor={editor} pageSettings={pageSettings} onPageFormat={onSettingsChange} />
         <ExportButton
           editor={editor}
           topMargin={mmToPx(pageSettings.topMargin)}

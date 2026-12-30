@@ -53,7 +53,11 @@ export async function printToPdf (editor: Editor, options: PrintPdfOptions): Pro
   content.querySelectorAll('.page-break-spacer').forEach((spacer) => {
     const next = spacer.nextElementSibling as HTMLElement | null
 
-    if (next) next.style.breakBefore = 'page'
+    if (!next) return
+    next.style.breakBefore = 'page'
+    // The editor starts a page without the top margin of its first block; printing would keep it
+    // and could push the last line onto a page of its own
+    next.style.marginTop = '0'
   })
   content.querySelectorAll(EDITOR_ONLY_SELECTORS).forEach((node) => node.remove())
   repeatTableHeaders(content)

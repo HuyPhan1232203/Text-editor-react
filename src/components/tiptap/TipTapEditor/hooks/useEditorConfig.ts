@@ -30,14 +30,15 @@ import { SlashCommand } from '@/components/tiptap/tiptap-extension/slash-command
 import { SearchReplace } from '@/components/tiptap/tiptap-extension/search-replace-extension'
 import { Comment } from '@/components/tiptap/tiptap-extension/comment-extension'
 import { t } from '@/i18n'
-import { DocxDrop } from '@/utils/importDocx'
+import { FileDrop } from '@/utils/importFile'
 import { openableUrl } from '@/lib/link-url'
 import { SIGNALING_URLS } from '@/config/constants'
+import { BlockLayout } from '@/components/tiptap/tiptap-extension/block-layout-extension'
 import { ImageWrapExtension } from '@/components/tiptap/tiptap-extension/image-wrap-extension'
 import { ChecklistExtensions } from '@/components/tiptap/tiptap-extension/checklist-extension'
 import { EmojiText } from '@/components/tiptap/tiptap-extension/emoji-text-extension'
 import { BorderedTable } from '@/components/tiptap/tiptap-extension/table-border-extension'
-import { StyledTableCell, StyledTableHeader } from '@/components/tiptap/tiptap-extension/table-cell-style-extension'
+import { StyledTableCell, StyledTableHeader, StyledTableRow } from '@/components/tiptap/tiptap-extension/table-cell-style-extension'
 import type { WebrtcProvider } from 'y-webrtc'
 import { IndexeddbPersistence } from 'y-indexeddb'
 import * as Y from 'yjs'
@@ -159,7 +160,7 @@ export function useEditorConfig () {
         allowBase64: true,
         resize: { enabled: true, alwaysPreserveAspectRatio: true, minWidth: 40, minHeight: 40 }
       }),
-      DocxDrop,
+      FileDrop,
       FileHandler.configure({
         allowedMimeTypes: ['image/png', 'image/jpeg', 'image/gif', 'image/webp'],
         onPaste: (editor, files, htmlContent) => {
@@ -187,8 +188,9 @@ export function useEditorConfig () {
         table: false,
         tableCell: false,
         tableHeader: false,
-        tableRow: { HTMLAttributes: { class: 'tiptap-table-row' } }
+        tableRow: false
       }),
+      StyledTableRow.configure({ HTMLAttributes: { class: 'tiptap-table-row' } }),
       FontFamily.configure({ types: ['textStyle'] }),
       FontSize.configure({ types: ['textStyle'] }),
       LineHeight.configure({ types: ['textStyle'] }),
@@ -198,6 +200,7 @@ export function useEditorConfig () {
         defaultAlignment: 'left'
       }),
       Highlight.configure({ multicolor: true }),
+      BlockLayout,
       ...ChecklistExtensions,
       Pagination,
       ImageUploadNode.configure({

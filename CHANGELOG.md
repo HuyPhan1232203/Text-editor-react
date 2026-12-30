@@ -2,6 +2,25 @@
 
 All notable changes to Text Editor React. The `tiptap-a4-pagination` package has its own version on npm (0.2.0 adds zoom support: pages scaled with a CSS transform keep the same page breaks, and an `elementScale` helper).
 
+## [0.4.0] - 2026-12-30
+
+### Added
+
+- **Import** button in the header: open Word (`.docx`), Markdown (`.md`), HTML and plain text files. Markdown keeps tables, checklists, code blocks and `$formulas$`. Dropping any of these files onto the page inserts it there.
+- Word files keep their formatting: fonts, sizes, text colors, highlights, alignment, line spacing, indents, spacing between paragraphs, repeated spaces and tabs, list numbers, drawn lines, image sizes and page margins, including what comes from Word styles. HTML files keep the formatting of their `<style>` rules.
+- Word tables keep their shading, the borders of each cell, column widths, row heights, merged cells, position on the page and nested tables.
+
+### Fixed
+
+- Undo and redo work wherever the focus is (for example after a click in the sidebar), and with Ctrl on a Mac too.
+- Line spacing smaller than 1.5 had no effect.
+- The PDF export collapsed repeated spaces, and could print a nearly empty extra page when a page started with a block that has a top margin.
+
+### Changed
+
+- Page thumbnails (now larger) stay on the left and the outline has its own panel on the right, instead of sharing one sidebar; both can be hidden. The outline is a tree: the title of the document on top, and sections that open and close.
+- Opening a Word document moved from the Insert menu to the Import button.
+
 ## [0.3.3] - 2026-10-24
 
 ### Fixed
@@ -86,6 +105,7 @@ All notable changes to Text Editor React. The `tiptap-a4-pagination` package has
 
 First public release: real A4 pages with tables that split across pages and repeat their header row, PDF export without a server, Google Docs paste, images with text wrapping, table tools, checklists, math, emoji, autosave, optional real-time collaboration, page thumbnails, English and Vietnamese UI.
 
+[0.4.0]: https://github.com/HuyPhan1232203/Text-editor-react/compare/v0.3.3...v0.4.0
 [0.3.3]: https://github.com/HuyPhan1232203/Text-editor-react/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/HuyPhan1232203/Text-editor-react/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/HuyPhan1232203/Text-editor-react/compare/v0.3.0...v0.3.1

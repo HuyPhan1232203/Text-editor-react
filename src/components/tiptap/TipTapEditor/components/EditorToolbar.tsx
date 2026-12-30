@@ -10,6 +10,7 @@ import { AppHeader } from './AppHeader'
 export interface EditorToolbarProps {
   editor: Editor
   pageSettings: PageSettings
+  onSettingsChange: (settings: PageSettings) => void
   ydoc: Y.Doc
   provider: WebrtcProvider | null
   room: RoomStatus
@@ -19,13 +20,21 @@ export interface EditorToolbarProps {
 export const EditorToolbar = memo(function EditorToolbar ({
   editor,
   pageSettings,
+  onSettingsChange,
   ydoc,
   provider,
   room
 }: EditorToolbarProps) {
   return (
     <div className='sticky top-0 z-10'>
-      <AppHeader editor={editor} ydoc={ydoc} provider={provider} room={room} pageSettings={pageSettings} />
+      <AppHeader
+        editor={editor}
+        ydoc={ydoc}
+        provider={provider}
+        room={room}
+        pageSettings={pageSettings}
+        onSettingsChange={onSettingsChange}
+      />
       <div className='border-b border-[#E3E5E8] bg-white px-3 py-1.5'>
         <TextToolbar editor={editor} />
       </div>

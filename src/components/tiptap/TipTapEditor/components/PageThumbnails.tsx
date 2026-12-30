@@ -11,7 +11,7 @@ interface PageThumbnailsProps {
   pageSettings: PageSettings
 }
 
-const THUMBNAIL_WIDTH = 112
+const THUMBNAIL_WIDTH = 140
 // Wait for typing to pause before redrawing thumbnails
 const REFRESH_DELAY_MS = 300
 // Editor-only elements that must not show up in thumbnails
@@ -165,7 +165,7 @@ export const PageThumbnails = memo(function PageThumbnails ({ editor, pageSettin
 
   // Keep the active thumbnail in view
   useEffect(() => {
-    targetsRef.current[activePage]?.parentElement?.scrollIntoView({ block: 'nearest' })
+    targetsRef.current[activePage]?.closest('button')?.scrollIntoView({ block: 'nearest' })
   }, [activePage])
 
   const goToPage = (index: number) => {
@@ -185,21 +185,23 @@ export const PageThumbnails = memo(function PageThumbnails ({ editor, pageSettin
     <nav
       ref={listRef}
       aria-label={t('page.list')}
-      className='flex flex-1 min-h-0 flex-col items-center gap-4 overflow-y-auto px-4 pb-6 pt-3'
+      className='sidebar-scroll flex min-h-0 flex-1 flex-col items-center gap-1 overflow-y-auto px-3 py-3'
     >
       {Array.from({ length: pageCount }, (_, index) => (
         <button
           key={index}
           type='button'
           onClick={() => goToPage(index)}
-          className='flex flex-col items-center gap-2 group rounded outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-4'
+          className={`group flex w-full flex-none flex-col items-center gap-1.5 rounded-lg pb-2 pt-3 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2F5BEA] ${
+            index === activePage ? 'bg-[#EAEFFD]' : 'hover:bg-[#ECEEF1]'
+          }`}
           aria-label={t('page.number', { n: index + 1 })}
           aria-current={index === activePage ? 'page' : undefined}
         >
           <div
             data-index={index}
-            className={`relative overflow-hidden rounded bg-white shadow-[0_1px_3px_rgba(20,24,31,0.12)] transition-shadow ${
-              index === activePage ? 'outline-2 outline-offset-[3px] outline-[#2F5BEA]' : 'group-hover:shadow-[0_2px_8px_rgba(20,24,31,0.16)]'
+            className={`relative overflow-hidden rounded-[3px] bg-white ${
+              index === activePage ? 'shadow-[0_0_0_2px_#2F5BEA]' : 'shadow-[0_0_0_1px_#DADDE1,0_1px_3px_rgba(20,24,31,0.08)]'
             }`}
             style={{ width: THUMBNAIL_WIDTH, height: layout.pageHeight * scale }}
           >
@@ -217,7 +219,7 @@ export const PageThumbnails = memo(function PageThumbnails ({ editor, pageSettin
               aria-hidden
             />
           </div>
-          <span className={`text-xs ${index === activePage ? 'font-semibold text-[#2F5BEA]' : 'text-[#5F6670]'}`}>
+          <span className={`text-xs tabular-nums ${index === activePage ? 'font-semibold text-[#1F3FB0]' : 'text-[#5F6670]'}`}>
             {index + 1}
           </span>
         </button>

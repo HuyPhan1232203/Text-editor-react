@@ -24,11 +24,11 @@ A Word / Google Docs–like editor for the web, built with React and TipTap. Rea
 - **Tables split across pages** between rows (never inside a `rowspan`) and repeat their header row on each page
 - **Header, footer and page numbers**: type in the top or bottom margin of any page; shared by all pages, saved with the document and printed in the PDF
 - **Zoom** 50%–200% or fit to width from the status bar, or `Ctrl/Cmd + mouse wheel` / trackpad pinch; page breaks stay identical at every level. Phones open fitted to the width
-- **Sidebar** with page thumbnails (click to jump, lazy-rendered) or a document outline built from the headings
+- **Page thumbnails** on the left (click to jump, lazy-rendered) and a collapsible **document outline** on the right, built from the headings; both panels can be hidden
 
 ### Writing
 - **Slash menu**: type `/` to insert headings, lists, checklists, tables, images, formulas, code blocks, dividers or YouTube videos, with the matching Markdown shortcut shown next to each
-- **Toolbar** like Google Docs: text style, font, font size stepper, line spacing, bold / italic / underline / strikethrough, text color, highlight, links, alignment, lists, images, tables, an **Insert** menu (quote, code block, divider, formulas, YouTube, open a Word document) and a **…** menu (inline code, subscript, superscript, clear formatting)
+- **Toolbar** like Google Docs: text style, font, font size stepper, line spacing, bold / italic / underline / strikethrough, text color, highlight, links, alignment, lists, images, tables, an **Insert** menu (quote, code block, divider, formulas, YouTube) and a **…** menu (inline code, subscript, superscript, clear formatting)
 - **Links** open from a small menu (address, copy, edit, remove) or with `Ctrl/Cmd + click`
 - **Find & replace**: `Ctrl/Cmd + F` / `+ H` or the search button; matches are highlighted and scrolled into view on any page, with match case and replace all in one undo step
 - **Images**: paste, drop or upload, resize by dragging, wrap text left or right
@@ -42,7 +42,7 @@ A Word / Google Docs–like editor for the web, built with React and TipTap. Rea
 ### In and out
 - **PDF export** through the browser's print dialog, keeping the page breaks, header, footer and page numbers; optionally one-click download through a Puppeteer backend ([PDF-export-Puppeteer](https://github.com/HuyPhan1232203/PDF-export-Puppeteer))
 - **Paste from Google Docs** keeping headings, lists, checklists, tables and indents
-- **Open Word documents** (`.docx`) from the Insert menu or by dropping them onto the page
+- **Import files**: Word (`.docx`, with fonts, colors, alignment, line spacing, image sizes, and table borders, shading and column widths), Markdown (`.md`, with tables, checklists and `$formulas$`), HTML and plain text, with the **Import** button (replaces the document, one undo step) or by dropping them onto the page (inserts them there)
 - **Autosave** to IndexedDB, so a reload never loses your work
 - **English and Vietnamese UI**, switch with VI / EN in the status bar
 - **Welcome tour**: first-time visitors get an editable demo document
@@ -141,7 +141,7 @@ src/
 
 ## Tech stack
 
-React 19, TypeScript, TipTap 3 (ProseMirror), Yjs (y-webrtc, y-indexeddb), Radix UI, Tailwind CSS 4, KaTeX, lowlight, mammoth, rolldown-vite. Interface in Inter, documents in Source Serif 4.
+React 19, TypeScript, TipTap 3 (ProseMirror), Yjs (y-webrtc, y-indexeddb), Radix UI, Tailwind CSS 4, KaTeX, lowlight, mammoth, JSZip, marked, rolldown-vite. Interface in Inter, documents in Source Serif 4.
 
 ## Roadmap
 

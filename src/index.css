@@ -26,6 +26,12 @@ body {
   break-inside: avoid;
 }
 
+/* Pages and outline panels: a thin scrollbar that stays out of the way */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #cdd1d6 transparent;
+}
+
 /* Tiptap Editor Content */
 .tiptap-editor-content {
   font-family: var(--font-doc);
@@ -36,6 +42,8 @@ body {
 
 /* Tiptap Base Styles */
 .tiptap {
+  /* Default tab stops of Word */
+  tab-size: 1.27cm;
   outline: none;
   color: #000;
   background-color: transparent;
@@ -63,6 +71,17 @@ body {
 .tiptap h4 { font-size: 12pt; color: #666; margin-top: 14pt; }
 .tiptap h5 { font-size: 11pt; color: #666; margin-top: 12pt; }
 .tiptap h6 { font-size: 11pt; color: #666; font-style: italic; margin-top: 12pt; }
+
+/* Line spacing is set on the text. Without this, the block's own line height would be a minimum,
+   and spacing below it (1.0, 1.15) would have no effect */
+.tiptap :is(p, h1, h2, h3, h4, h5, h6):has(span[style*='line-height']) {
+  line-height: 1;
+}
+
+/* The text of imported headings has its own size: the large default one would only make the line taller */
+.tiptap :is(h1, h2, h3, h4, h5, h6)[data-margin-top] {
+  font-size: 11pt;
+}
 
 /* Lists - DOCX Style */
 .tiptap ul, .tiptap ol {
@@ -181,8 +200,9 @@ body {
 }
 .tiptap table.no-border td,
 .tiptap table.no-border th {
-  border: none;
-  border-bottom: 1px solid transparent;
+  /* Also hides the borders an imported cell has as inline styles */
+  border: none !important;
+  border-bottom: 1px solid transparent !important;
 }
 .tiptap table .selectedCell {
   background-color: #dbeafe;
